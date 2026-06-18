@@ -1,4 +1,4 @@
-# SilverBridge Global
+# Aurex Trade
 
-Static GitHub Pages landing page for SilverBridge Global.
+Static GitHub Pages landing page for Aurex Trade.
 
