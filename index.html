@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SilverBridge Global provides technical sourcing, QA verification, and container logistics for corrugated packaging buyers.">
+  <title>SilverBridge Global | Central India Sourcing</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #111c33;
+      --slate: #64748b;
+      --slate-2: #334155;
+      --amber: #d97706;
+      --amber-2: #f59e0b;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --line: #e2e8f0;
+      --shadow: 0 22px 60px rgba(15, 23, 42, 0.12);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--navy);
+      background: var(--white);
+      font-family: Inter, Roboto, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.78);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(100% - 32px, var(--max));
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--navy);
+      color: var(--amber-2);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--slate-2);
+      font-size: 0.93rem;
+      font-weight: 650;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--amber);
+      transition: width 180ms ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      width: 100%;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      padding: 92px 0;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      padding: 54px 0;
+      color: var(--white);
+      background:
+        linear-gradient(110deg, rgba(15, 23, 42, 0.98) 0%, rgba(15, 23, 42, 0.9) 52%, rgba(17, 28, 51, 0.78) 100%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 86px),
+        linear-gradient(135deg, #0f172a, #1e293b);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.72fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--amber-2);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 18px;
+      font-size: clamp(2.25rem, 4.6vw, 4.35rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin-bottom: 28px;
+      color: #cbd5e1;
+      font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--white);
+      box-shadow: 0 18px 35px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, 0.34);
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-panel {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+    }
+
+    .panel-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-weight: 800;
+    }
+
+    .metric-stack {
+      display: grid;
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 20px;
+      background: rgba(15, 23, 42, 0.62);
+      color: #cbd5e1;
+    }
+
+    .metric strong {
+      color: var(--white);
+      font-size: 1.1rem;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      margin-bottom: 10px;
+      color: var(--amber);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      color: var(--slate);
+      font-size: 1.04rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 286px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.07);
+    }
+
+    .card-index {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      border-radius: 7px;
+      background: #fff7ed;
+      color: var(--amber);
+      font-weight: 900;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: var(--slate);
+    }
+
+    .specs {
+      background: var(--off-white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tabs-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .tabs {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tab-button {
+      width: 100%;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--slate-2);
+      text-align: left;
+      cursor: pointer;
+      font-weight: 800;
+      transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .tab-button[aria-selected="true"] {
+      border-color: rgba(217, 119, 6, 0.55);
+      color: var(--navy);
+      box-shadow: inset 4px 0 0 var(--amber), 0 12px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-panel {
+      min-height: 342px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .spec-label {
+      margin-bottom: 18px;
+      color: var(--amber);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+    }
+
+    .spec-panel-title {
+      margin-bottom: 14px;
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+      line-height: 1.1;
+    }
+
+    .spec-panel-copy {
+      color: var(--slate);
+      font-size: 1.05rem;
+    }
+
+    .spec-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .spec-list span {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--slate-2);
+      background: #f8fafc;
+      font-weight: 750;
+    }
+
+    .qa {
+      color: var(--white);
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 72px);
+    }
+
+    .qa .section-head p {
+      color: #cbd5e1;
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .qa-item {
+      min-height: 330px;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .qa-code {
+      margin-bottom: 26px;
+      color: var(--amber-2);
+      font-weight: 900;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+    }
+
+    .qa-item h3 {
+      font-size: 1.35rem;
+    }
+
+    .qa-item p {
+      color: #cbd5e1;
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .risk-item {
+      padding: 26px;
+      border-left: 4px solid var(--amber);
+      background: #f8fafc;
+    }
+
+    .risk-item h3 {
+      margin-bottom: 10px;
+    }
+
+    .risk-item p {
+      margin-bottom: 0;
+      color: var(--slate);
+    }
+
+    .quote {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border-top: 1px solid var(--line);
+    }
+
+    .quote-layout {
+      display: grid;
+      grid-template-columns: 0.82fr 1fr;
+      gap: 46px;
+      align-items: start;
+    }
+
+    .quote-aside {
+      padding: 32px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: var(--navy);
+      box-shadow: var(--shadow);
+    }
+
+    .quote-aside p {
+      color: #cbd5e1;
+    }
+
+    .quote-aside dl {
+      display: grid;
+      gap: 14px;
+      margin: 28px 0 0;
+    }
+
+    .quote-aside div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .quote-aside dt {
+      color: #cbd5e1;
+    }
+
+    .quote-aside dd {
+      margin: 0;
+      color: var(--amber-2);
+      font-weight: 850;
+      text-align: right;
+    }
+
+    .quote-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--slate-2);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--navy);
+      background: var(--white);
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.12);
+    }
+
+    .form-status {
+      min-height: 28px;
+      grid-column: 1 / -1;
+      color: var(--slate-2);
+      font-weight: 750;
+    }
+
+    .quote-form .btn {
+      width: fit-content;
+      min-width: 220px;
+    }
+
+    .site-footer {
+      padding: 30px 0;
+      color: #cbd5e1;
+      background: var(--navy);
+      font-size: 0.94rem;
+    }
+
+    .footer-inner {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 14px 20px;
+      }
+
+      .hero-grid,
+      .tabs-layout,
+      .quote-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid,
+      .qa-grid,
+      .risk-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .qa-item {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 68px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 70px 0;
+      }
+
+      .button-row,
+      .quote-form {
+        grid-template-columns: 1fr;
+      }
+
+      .btn,
+      .quote-form .btn {
+        width: 100%;
+      }
+
+      .spec-list {
+        grid-template-columns: 1fr;
+      }
+
+      .metric {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="SilverBridge Global home">
+        <span class="brand-mark">SBG</span>
+        <span>SilverBridge Global | Central India Sourcing</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#specs">Technical Specs</a>
+        <a href="#qa">Quality Assurance</a>
+        <a href="#quote">Request a Quote</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Tech-Driven Corrugated Packaging Sourcing</p>
+          <h1 id="hero-title">Your On-Ground Procurement Anchor in Central India.</h1>
+          <p>Zero markups. On-site quality checks. Secure container logistics from verified corrugated packaging manufacturers.</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="#quote">Request Container Allocation Quote</a>
+            <a class="btn btn-outline" href="#qa">View QA Parameters</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="SilverBridge Global operating dashboard">
+          <div class="panel-head">Central India Production Desk</div>
+          <div class="metric-stack">
+            <div class="metric"><span>Coverage</span><strong>Indore, Pithampur, Dewas</strong></div>
+            <div class="metric"><span>QA Basis</span><strong>GSM, BF, Flute Profile</strong></div>
+            <div class="metric"><span>Commercial Model</span><strong>0% Factory Markup</strong></div>
+            <div class="metric"><span>Export Protocol</span><strong>FOB / Dry Port Hand-Off</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="value-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Value Separation</p>
+          <h2 id="value-title">Procurement clarity without factory-side bias.</h2>
+          <p>SilverBridge Global operates as your technical proxy on the production floor, keeping commercial terms transparent while validating every material and loading milestone.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <div class="card-index">01</div>
+            <h3>0% Pricing Markups</h3>
+            <p>We work on a transparent flat service commission structure. The buyer pays the automated mill directly via standard 30/70 T/T or L/C banking lines.</p>
+          </article>
+          <article class="card">
+            <div class="card-index">02</div>
+            <h3>Proximity &amp; Speed</h3>
+            <p>Headquartered right in the Indore industrial corridor, including Sanwer Road, Pithampur SEZ, and Dewas. We provide real-time WhatsApp updates from production lines within 2 hours.</p>
+          </article>
+          <article class="card">
+            <div class="card-index">03</div>
+            <h3>Independent Verification</h3>
+            <p>We do not represent the factory; we represent your interests. We act as an un-bribable third-party validation partner on the production floor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs" class="specs" aria-labelledby="specs-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Technical Specifications &amp; Products</p>
+          <h2 id="specs-title">Export-grade supply programs for industrial buyers.</h2>
+          <p>Use the product desk below to review the exact corrugated packaging categories SilverBridge Global can source, verify, and containerize from the Central India manufacturing belt.</p>
+        </div>
+        <div class="tabs-layout">
+          <div class="tabs" role="tablist" aria-label="Product lines">
+            <button class="tab-button" id="tab-rsc" type="button" role="tab" aria-selected="true" aria-controls="panel-rsc" data-tab="rsc">Universal Regular Slotted Cartons</button>
+            <button class="tab-button" id="tab-sheets" type="button" role="tab" aria-selected="false" aria-controls="panel-sheets" data-tab="sheets">Industrial Corrugated Sheets &amp; Partitions</button>
+            <button class="tab-button" id="tab-boards" type="button" role="tab" aria-selected="false" aria-controls="panel-boards" data-tab="boards">Rigid L-Shape Edge Protectors</button>
+          </div>
+          <article class="tab-panel" id="panel-rsc" role="tabpanel" aria-labelledby="tab-rsc">
+            <p class="spec-label">Product Line 1</p>
+            <h3 class="spec-panel-title">Universal Regular Slotted Cartons (RSC)</h3>
+            <p class="spec-panel-copy">Available in 3-Ply for lightweight distribution and Heavy-Duty 5-Ply / 7-Ply Master Cartons. Crafted entirely from premium, long-fiber Brown Kraft Paper.</p>
+            <div class="spec-list" aria-label="RSC specifications">
+              <span>3-Ply Distribution</span>
+              <span>5-Ply / 7-Ply Master Cartons</span>
+              <span>Long-Fiber Kraft Paper</span>
+            </div>
+          </article>
+          <article class="tab-panel" id="panel-sheets" role="tabpanel" aria-labelledby="tab-sheets" hidden>
+            <p class="spec-label">Product Line 2</p>
+            <h3 class="spec-panel-title">Industrial Corrugated Sheets &amp; Partitions</h3>
+            <p class="spec-panel-copy">Die-cut interlocking separators engineered to prevent glass and cosmetic stack collapse during ocean transit.</p>
+            <div class="spec-list" aria-label="Sheet and partition specifications">
+              <span>Die-Cut Separators</span>
+              <span>Stack Collapse Defense</span>
+              <span>Ocean Transit Ready</span>
+            </div>
+          </article>
+          <article class="tab-panel" id="panel-boards" role="tabpanel" aria-labelledby="tab-boards" hidden>
+            <p class="spec-label">Product Line 3</p>
+            <h3 class="spec-panel-title">Rigid L-Shape Edge Protectors (V-Boards)</h3>
+            <p class="spec-panel-copy">3mm to 5mm thickness structural profiles to absorb wire-strapping forces on loaded sea pallets.</p>
+            <div class="spec-list" aria-label="V-board specifications">
+              <span>3mm to 5mm Profiles</span>
+              <span>Wire-Strap Force Absorption</span>
+              <span>Sea Pallet Reinforcement</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="qa" class="qa" aria-labelledby="qa-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Laboratory QA Verification</p>
+          <h2 id="qa-title">Machine data, not visual guesswork.</h2>
+          <p>SilverBridge Global validates production through measurable calibration benchmarks before release, reducing disputes caused by material thinning, weak liners, or incorrect flute structure.</p>
+        </div>
+        <div class="qa-grid">
+          <article class="qa-item">
+            <div class="qa-code">QA-01 / GSM</div>
+            <h3>GSM Verification</h3>
+            <p>Independent round-cutter weighing of both the outer linerboard and inner wavy fluting core to ensure zero material thinning.</p>
+          </article>
+          <article class="qa-item">
+            <div class="qa-code">QA-02 / BF</div>
+            <h3>Bursting Factor Testing</h3>
+            <p>Real-time digital Bursting Strength Tester readouts matching strict 20 BF to 24 BF export mandates.</p>
+          </article>
+          <article class="qa-item">
+            <div class="qa-code">QA-03 / FLUTE</div>
+            <h3>Flute Profile Calibration</h3>
+            <p>Precision engineering validation over A cushioning, B folding flexibility, and C global shipping standard flutes with controlled millimetric dimensional tolerances.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="risk-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Risk Defense &amp; Shipping Protocols</p>
+          <h2 id="risk-title">Anti-dispute controls before the container leaves India.</h2>
+          <p>Every protocol is designed to create an audit trail across packaging integrity, moisture protection, pallet loading, and document release.</p>
+        </div>
+        <div class="risk-grid">
+          <article class="risk-item">
+            <h3>Anti-Moisture Shielding</h3>
+            <p>Every flat-packed pallet is heavy stretch-wrapped and loaded alongside commercial desiccant silica bags to combat 90%+ hold humidity.</p>
+          </article>
+          <article class="risk-item">
+            <h3>Palletized Optimization</h3>
+            <p>Structured loading blueprints ensuring containers fit international wooden pallets cleanly without crushing structural corners.</p>
+          </article>
+          <article class="risk-item">
+            <h3>FOB Nhava Sheva / Indore Dry Port Hand-Off</h3>
+            <p>Full photo and video logs matching container seal numbers are sent directly to your desk before shipping documents are released.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="quote" aria-labelledby="quote-title">
+      <div class="container quote-layout">
+        <aside class="quote-aside">
+          <p class="section-kicker">Request a Quote</p>
+          <h2 id="quote-title">Allocate technical sourcing bandwidth for your next container run.</h2>
+          <p>Share your target port, product specification, and estimated volume. SilverBridge Global will respond with sourcing feasibility, QA checkpoints, and container readiness assumptions.</p>
+          <dl>
+            <div><dt>Buyer Payment</dt><dd>Direct to Mill</dd></div>
+            <div><dt>QA Evidence</dt><dd>Photo / Video / Machine Data</dd></div>
+            <div><dt>Export Desk</dt><dd>GCC, Africa, Global</dd></div>
+          </dl>
+        </aside>
+        <form class="quote-form" id="quoteForm" novalidate>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Corporate Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+          </div>
+          <div class="field">
+            <label for="port">Target Delivery Port</label>
+            <input id="port" name="port" type="text" placeholder="Jebel Ali, Dubai / Riyadh" required>
+          </div>
+          <div class="field">
+            <label for="spec">Required Specifications</label>
+            <select id="spec" name="spec" required>
+              <option value="">Select product line</option>
+              <option>3-Ply RSC</option>
+              <option>5-Ply Master Cartons</option>
+              <option>Flat Corrugated Sheets</option>
+              <option>V-Boards</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="volume">Total Estimated Volume / Target Container Load</label>
+            <textarea id="volume" name="volume" placeholder="Example: 1 x 40ft HC monthly, 5-Ply master cartons, BF 22 minimum" required></textarea>
+          </div>
+          <div class="form-status" id="formStatus" aria-live="polite"></div>
+          <button class="btn btn-primary" type="submit">Submit Technical Quote Request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>SilverBridge Global Sourcing Hub India.</span>
+      <span>Fully compliant under the Indian Contract Act, 1872. Serving GCC, Africa, and Global Supply Chains.</span>
+    </div>
+  </footer>
+
+  <script>
+    const tabButtons = document.querySelectorAll("[role='tab']");
+    const panels = document.querySelectorAll("[role='tabpanel']");
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.tab;
+
+        tabButtons.forEach((tab) => {
+          tab.setAttribute("aria-selected", String(tab === button));
+        });
+
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== `panel-${target}`;
+        });
+      });
+    });
+
+    const form = document.querySelector("#quoteForm");
+    const status = document.querySelector("#formStatus");
+    const publicDomains = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "aol.com", "proton.me"];
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const email = String(data.get("email") || "").trim().toLowerCase();
+      const domain = email.split("@")[1] || "";
+
+      if (!form.checkValidity()) {
+        status.textContent = "Please complete every field before submitting.";
+        form.reportValidity();
+        return;
+      }
+
+      if (publicDomains.includes(domain)) {
+        status.textContent = "Please use a corporate email domain so SilverBridge Global can validate the buying entity.";
+        return;
+      }
+
+      status.textContent = "Request captured. SilverBridge Global will prepare a technical sourcing response for your team.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
